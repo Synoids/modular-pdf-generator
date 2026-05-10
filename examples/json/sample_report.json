@@ -1,0 +1,65 @@
+{
+  "header": "Tech Strategy 2026",
+  "footer": "Confidential",
+  "cover": {
+    "title": "Cloud Cost Optimization",
+    "subtitle": "Analysis & Action Plan",
+    "company": "Acme Corp",
+    "year": "2026"
+  },
+  "sections": [
+    {
+      "type": "heading",
+      "content": "Executive Summary",
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "content": "This document outlines our strategy for optimizing cloud expenditures."
+    },
+    {
+      "type": "callout",
+      "content": "Warning: AWS costs exceeded budget by 15% in Q3.",
+      "callout_type": "warning"
+    },
+    {
+      "type": "heading",
+      "content": "Action Items",
+      "level": 2
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Migrate to Graviton instances",
+        "Implement auto-scaling policies",
+        "Delete unattached EBS volumes"
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "heading",
+      "content": "Q3 Spend Data",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "data": [
+        ["Service", "Budget", "Actual", "Variance"],
+        ["EC2", "$50,000", "$60,000", "+$10,000"],
+        ["RDS", "$20,000", "$18,000", "-$2,000"],
+        ["S3", "$10,000", "$11,500", "+$1,500"]
+      ]
+    },
+    {
+      "type": "spacer",
+      "height": 1.0
+    },
+    {
+      "type": "quote",
+      "content": "Cost optimization is a continuous journey, not a destination.",
+      "author": "Jane Doe, CTO"
+    }
+  ]
+}

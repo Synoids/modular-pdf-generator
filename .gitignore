@@ -2,9 +2,10 @@
 __pycache__/
 *.py[cod]
 
-# Outputs
-outputs/
-*.pdf
+# Outputs: Ignore runtime outputs but keep showcase samples
+outputs/*.pdf
+!outputs/showcase/
+!outputs/showcase/*.pdf
 
 # System
 .DS_Store

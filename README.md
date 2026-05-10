@@ -1,53 +1,144 @@
 # Modular PDF Generator
 
-Workspace generator PDF modular berbasis Python dan ReportLab untuk membantu pembuatan berbagai dokumen secara reusable, rapi, dan mudah dikembangkan.
+Workspace pembuat PDF lokal berbasis Python dan ReportLab yang modular, reusable, dan nyaman dipakai untuk workflow sehari-hari — terutama workflow yang dibantu AI.
 
-Project ini dibuat dari kebutuhan sederhana tetapi sangat sering terjadi saat menggunakan AI untuk membuat dokumen PDF.
+Project ini awalnya lahir dari masalah yang cukup sering terjadi saat menggunakan AI untuk membuat dokumen PDF panjang.
 
-Kadang model AI sudah berhasil membuat struktur atau script PDF menggunakan ReportLab, tetapi prosesnya berhenti karena limit token atau session habis sebelum dokumen selesai dibuat. Akhirnya script harus dicopy manual lalu dilanjutkan sendiri atau menggunakan model AI lain.
+Biasanya AI bisa membantu membuat layout atau script ReportLab, tapi ketika dokumen mulai panjang:
 
-Daripada terus membuat script PDF baru dari awal setiap kali membuat dokumen, project ini dibuat sebagai reusable local workspace untuk melanjutkan, mengelola, dan menghasilkan PDF dengan workflow yang lebih praktis.
+* context/token habis,
+* output terpotong,
+* syntax rusak,
+* atau session chat keburu selesai.
 
----
+Akhirnya workflow jadi berantakan karena harus copy-paste kode manual dan memperbaiki layout dari awal lagi.
 
-# 🎯 Tujuan Project
+Daripada terus mengulang proses itu, project ini dibuat sebagai reusable local workspace untuk:
 
-Project ini bertujuan untuk:
-
-* mempercepat proses pembuatan PDF,
-* mengurangi penulisan layout berulang,
-* memisahkan struktur dokumen dengan isi konten,
-* mempermudah workflow AI-assisted PDF generation,
-* dan menyediakan reusable PDF architecture untuk berbagai kebutuhan dokumen.
-
-Workspace ini bukan framework enterprise besar.
-
-Fokus utama project:
-
-* sederhana,
-* modular,
-* reusable,
-* dan nyaman digunakan untuk workflow sehari-hari.
+* melanjutkan workflow generate PDF,
+* memisahkan content dan layout,
+* menyimpan reusable template,
+* dan membuat AI-assisted PDF generation jadi lebih stabil dan maintainable.
 
 ---
 
-# ✨ Latar Belakang
+# Kenapa Project Ini Dibuat?
 
-Project ini muncul karena workflow seperti berikut:
+Karena AI sebenarnya sangat bagus untuk:
 
-1. Membuat dokumen PDF menggunakan AI
-2. AI menghasilkan script ReportLab
-3. Session/token AI habis sebelum selesai
-4. Script dicopy manual
-5. Dilanjutkan menggunakan model AI lain atau dikerjakan sendiri
-6. Mengulang struktur PDF yang sama berkali-kali
+* membuat struktur konten,
+* menulis teks,
+* membuat data JSON,
+* dan menyusun dokumen.
 
-Karena proses tersebut cukup repetitif, akhirnya dibuat reusable workspace ini agar:
+Tapi AI kurang cocok untuk:
 
-* struktur PDF tidak perlu ditulis ulang,
-* styling bisa digunakan kembali,
-* template dapat dipakai berkali-kali,
-* dan proses generate PDF menjadi lebih efisien.
+* menjaga layout Python panjang,
+* mempertahankan struktur ReportLab kompleks,
+* atau melanjutkan dokumen besar tanpa kehilangan context.
+
+Jadi pendekatan project ini sederhana:
+
+```text
+AI → JSON / Markdown → Reusable PDF Engine → Final PDF
+```
+
+AI fokus membuat konten.
+
+Workspace ini fokus menangani:
+
+* rendering,
+* layout,
+* theme,
+* dan reusable architecture.
+
+---
+
+# ✨ Fitur Utama
+
+## JSON-Driven Rendering
+
+Generate dokumen PDF langsung dari file JSON terstruktur.
+
+Cocok untuk workflow AI karena AI jauh lebih stabil menghasilkan JSON dibanding script ReportLab penuh.
+
+```bash
+python generate.py json examples/json/sample_report.json --theme corporate
+```
+
+---
+
+## Markdown Support
+
+Render file Markdown langsung menjadi PDF.
+
+Support:
+
+* headings,
+* lists,
+* quote blocks,
+* code blocks,
+* dan struktur dasar markdown lainnya.
+
+```bash
+python generate.py markdown examples/markdown/sample.md --theme minimalist
+```
+
+---
+
+## Reusable Theme System
+
+Ganti tampilan dokumen secara instan menggunakan theme bawaan:
+
+* `academic`
+* `corporate`
+* `minimalist`
+
+Tanpa perlu mengubah layout satu per satu.
+
+---
+
+## Reusable Components
+
+Sudah tersedia berbagai komponen siap pakai seperti:
+
+* cover page,
+* callout box,
+* quote section,
+* divider,
+* zebra-striped tables,
+* code block,
+* dan reusable spacing/layout helpers.
+
+---
+
+## AI-Friendly Workflow
+
+Project ini memang dirancang untuk workflow AI-assisted.
+
+Kalau AI berhenti di tengah proses generate dokumen:
+
+* engine PDF tetap aman,
+* layout tidak rusak,
+* dan Anda cukup melanjutkan data/content-nya saja.
+
+---
+
+# 📄 Sample Outputs
+
+Beberapa contoh PDF yang digenerate langsung dari workspace ini:
+
+* 📄 Corporate Tech Report
+* 📄 Academic Guide
+* 📄 JSON Data-Driven Demo
+* 📄 Markdown Parser Demo
+
+## Preview
+
+|                        Invoice                        |                        Meeting Notes                        |                        Business Proposal                        |
+| :---------------------------------------------------: | :---------------------------------------------------------: | :-------------------------------------------------------------: |
+| <img src="examples/invoice/preview.png" width="250"/> | <img src="examples/meeting_notes/preview.png" width="250"/> | <img src="examples/business_proposal/preview.png" width="250"/> |
+|                     Invoice Layout                    |                     Meeting Notes Layout                    |                     Business Proposal Layout                    |
 
 ---
 
@@ -55,13 +146,15 @@ Karena proses tersebut cukup repetitif, akhirnya dibuat reusable workspace ini a
 
 ```text
 .
-├── assets/         # Font, logo, dan file statis
-├── config/         # Konfigurasi global
-├── core/           # Reusable component, layout, dan styling
-├── data/           # Isi dokumen (JSON/dictionary/data)
-├── outputs/        # Hasil file PDF
-├── templates/      # Template dokumen
-├── generate.py     # Entry point generator
+├── ai/                 # Workflow AI, prompts, dan schema JSON
+├── assets/             # Font, logo, dan static assets
+├── config/             # Konfigurasi global
+├── core/               # PDF engine, themes, components, markdown parser
+├── data/               # Structured document data
+├── examples/           # Contoh JSON, Markdown, dan sample outputs
+├── outputs/            # Generated PDFs
+├── templates/          # Blueprint/layout dokumen
+├── generate.py         # CLI entry point
 └── README.md
 ```
 
@@ -69,138 +162,108 @@ Karena proses tersebut cukup repetitif, akhirnya dibuat reusable workspace ini a
 
 # 🚀 Instalasi
 
-Install dependency menggunakan:
-
 ```bash
 pip install -r requirements.txt
 ```
 
-Atau install ReportLab secara langsung:
+---
+
+# 🛠️ Cara Pakai
+
+## Generate dari JSON
+
+Recommended untuk workflow AI.
 
 ```bash
-pip install reportlab
+python generate.py json examples/json/sample_report.json --theme corporate
 ```
 
 ---
 
-# 🛠️ Cara Menggunakan
-
-Generate dokumen menggunakan command sederhana:
+## Generate dari Markdown
 
 ```bash
-python generate.py guide_document
-```
-
-Hasil PDF akan otomatis masuk ke folder:
-
-```text
-outputs/
+python generate.py markdown examples/markdown/sample.md --theme minimalist
 ```
 
 ---
 
-# 🧩 Membuat Template Baru
+## Generate dari Custom Template
 
-1. Buat file baru di folder `templates/`
-2. Gunakan reusable component dari `core/components.py`
-3. Susun struktur dokumen
-4. Daftarkan template di `generate.py`
-5. Generate PDF menggunakan CLI
+```bash
+python generate.py template tech_report --theme academic --output custom_name.pdf
+```
+
+---
+
+# 🤖 Workflow AI yang Direkomendasikan
+
+Kalau menggunakan ChatGPT, Claude, atau Gemini:
+
+## Jangan minta AI membuat full ReportLab code
+
+Untuk dokumen panjang, biasanya:
+
+* code akan terpotong,
+* context habis,
+* atau syntax rusak.
+
+## Lebih baik:
+
+1. Minta AI membuat JSON sesuai schema.
+2. Simpan hasilnya sebagai `.json`.
+3. Render menggunakan workspace ini.
 
 Contoh:
 
 ```bash
-python generate.py business_report
+python generate.py json laporan.json
 ```
 
----
+Kalau AI berhenti di tengah generation, cukup lanjutkan:
 
-# ⭐ Filosofi Project
+> “continue from the last array item”
 
-Project ini sengaja dibuat:
-
-* tidak terlalu kompleks,
-* tidak terlalu enterprise,
-* dan tidak terlalu banyak abstraction.
-
-Fokus utama:
-
-* readability,
-* reusability,
-* maintainability,
-* dan developer experience.
-
-Pendekatan functional lebih diprioritaskan dibanding class architecture yang berlebihan.
+Karena yang dilanjutkan hanya data/content, bukan layout engine Python.
 
 ---
 
-# 📌 Best Practices
+# 🧩 Menambahkan Komponen Baru
 
-* Pisahkan konten dan layout
-* Hindari hardcoded long text di template
-* Gunakan reusable component
-* Buat template tetap sederhana dan mudah dibaca
-* Gunakan data terstruktur jika memungkinkan
+Perlu komponen custom?
 
----
+Misalnya:
 
-# 📄 Use Cases
+* banner,
+* chart,
+* custom section,
+* atau layout tertentu.
 
-Workspace ini cocok digunakan untuk:
+Cukup:
 
-* artikel akademik,
-* laporan bisnis,
-* proposal,
-* dokumentasi project,
-* panduan,
-* AI-assisted PDF workflow,
-* dan berbagai kebutuhan generate PDF lainnya.
+1. Tambahkan helper/component baru di `core/components.py`
+2. Mapping component tersebut di `templates/json_document.py`
+
+Tetap simple.
+Tidak perlu inheritance kompleks atau architecture enterprise.
 
 ---
 
-# 🤖 Workflow dengan AI
+# Filosofi Project
 
-Salah satu workflow utama project ini:
+Project ini bukan:
 
-1. Generate struktur dokumen menggunakan AI
-2. Jika AI limit/session habis, lanjutkan secara lokal
-3. Reuse struktur dan component yang sudah ada
-4. Generate PDF langsung menggunakan ReportLab
+* enterprise PDF framework,
+* visual drag-and-drop builder,
+* atau universal document engine.
 
-Dengan workflow ini, proses pembuatan dokumen menjadi:
+Fokus project ini adalah:
 
-* lebih cepat,
-* lebih reusable,
-* dan tidak repetitif.
+> lightweight modular PDF workspace untuk practical AI-assisted document generation.
 
----
+Tetap:
 
-# 📦 Rencana Pengembangan
-
-Beberapa ide pengembangan berikutnya:
-
-* theme system,
-* markdown to PDF,
-* dynamic table generator,
-* image helper,
-* chart helper,
-* JSON-driven document rendering,
-* template registry system,
-* dan asset management yang lebih baik.
-
----
-
-# English Summary
-
-Modular PDF Generator is a reusable local PDF generation workspace built with Python and ReportLab.
-
-This project was created to simplify AI-assisted PDF workflows, especially when AI sessions stop because of token or usage limits before the PDF is finished.
-
-Instead of rewriting PDF layouts repeatedly, this workspace provides:
-
-* reusable templates,
-* reusable components,
-* modular architecture,
-* and a cleaner local PDF generation workflow.
-
-The main focus is practicality, simplicity, and reusability rather than building a large enterprise framework.
+* sederhana,
+* reusable,
+* maintainable,
+* dan nyaman dipakai sehari-hari.

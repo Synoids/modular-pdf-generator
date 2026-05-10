@@ -1,0 +1,31 @@
+{
+  "invoice_number": "INV-2026-0042",
+  "date": "Oct 15, 2026",
+  "due_date": "Oct 30, 2026",
+  "from": "Acme Digital Services\n123 Tech Valley\nSan Francisco, CA 94107",
+  "bill_to": "Globex Corporation\n456 Enterprise Way\nNew York, NY 10001",
+  "items": [
+    {
+      "description": "Web Development - Frontend Architecture (Oct 2026)",
+      "qty": 40,
+      "price": "$150.00",
+      "total": "$6,000.00"
+    },
+    {
+      "description": "Cloud Infrastructure Setup & Optimization",
+      "qty": 1,
+      "price": "$2,500.00",
+      "total": "$2,500.00"
+    },
+    {
+      "description": "Monthly Maintenance Retainer",
+      "qty": 1,
+      "price": "$500.00",
+      "total": "$500.00"
+    }
+  ],
+  "subtotal": "$9,000.00",
+  "tax": "$720.00",
+  "total": "$9,720.00",
+  "notes": "Payment is due within 15 days of receiving this invoice. Please make all checks payable to Acme Digital Services or use the direct wire transfer details provided previously."
+}

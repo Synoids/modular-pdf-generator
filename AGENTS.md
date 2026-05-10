@@ -4,33 +4,21 @@ This document outlines the architectural guidelines, coding conventions, and pro
 
 ## 🧠 Project Philosophy
 - **Simplicity Over Complexity:** Prioritize a functional programming approach over deeply nested class-based object-oriented architectures. If a function can return a ReportLab `Flowable`, use a function.
-- **Separation of Concerns:** Keep document data (content) strictly separated from document layout (templates).
-- **Scalability:** The architecture should make it trivially easy to add a new document type (template) or a new visual style (theme) without modifying the underlying `core` logic.
+- **Separation of Concerns:** Keep document data (JSON/Markdown) strictly separated from document layout (templates).
+- **Data-Driven First:** Instead of creating a new Python script for every document, prefer adding new capabilities to the `json_document` or `markdown_document` templates.
 
 ## 🏛️ Architecture Guidelines
 
-### Folder Responsibilities
-- `config/`: Global variables and settings only (page size, default margins).
-- `core/`: Purely structural builders. Code here should **never** contain document-specific text or hardcoded logic for a single project.
-  - `components.py`: Functions returning ReportLab elements (Paragraph, Table, Spacer).
-  - `layout.py`: The `DocTemplate` wrapper and header/footer canvas drawing logic.
-  - `themes.py`: Centralized style repository returning ReportLab `ParagraphStyle` dictionaries based on a theme string.
-- `data/`: JSON or dictionary files storing the raw text/content of documents.
-- `templates/`: Document blueprints. Scripts here map `data` structures to a sequence of `core.components` (the ReportLab *Story*).
-- `outputs/`: Output directory. Should be `.gitignore`d. Filenames must use timestamps to prevent overwrite data loss.
+### Core Modules
+- `core/components.py`: Functions returning ReportLab elements (Paragraph, Spacer, Cover Pages, Callouts).
+- `core/tables.py`: Advanced table styling (zebra stripes, borders).
+- `core/markdown.py`: Lightweight parser mapping markdown syntax to `core/components`.
+- `core/themes.py`: Centralized style repository returning ReportLab `ParagraphStyle` dictionaries based on a theme string.
 
-### Coding Conventions
-- **Naming Conventions:** Use `snake_case` for variables, functions, and filenames. Use `PascalCase` for classes (if any are absolutely necessary).
-- **Function Signatures:** Reusable component functions must accept the `styles` dictionary as an argument, keeping components stateless regarding visual styling.
-- **Extensibility:** When adding new features (like custom page numbering or new list styles), try to add it as an optional parameter to existing components rather than duplicating logic.
-
-## 🛠️ Best Practices for Adding a New Template
-1. Check `data/` structure: Design a JSON schema that makes logical sense for the document.
-2. Build the template in `templates/<name>.py`.
-3. Hook it up in `generate.py` by adding an `elif template_name == '<name>':` block.
-4. Ensure the output utilizes the timestamp filename generator `generate_filename("<name>")`.
+### The AI Workflow (`ai/`)
+This project serves as an AI-friendly continuation tool. Agents should study `ai/structured_schema.json` and generate data conforming to it, rather than rewriting the `generate.py` logic.
 
 ## 🚫 Design Limitations & Restrictions
-- **Do not overwrite outputs:** Never hardcode an output filename as `"document.pdf"`. Always use timestamps.
-- **No Overengineering:** Avoid creating complex class hierarchies for document pages unless the ReportLab canvas manipulation absolutely demands it.
+- **No Overengineering:** Avoid creating complex class hierarchies, plugin systems, or heavy abstractions. Stick to simple functional returns.
+- **Minimal Markdown:** The markdown parser in `core/markdown.py` is intentionally minimal. Do not try to turn it into a full universal markdown engine. It only needs to support headings, bold/italics, lists, and quotes.
 - **Maintain Portability:** Avoid absolute paths outside the workspace directory. Ensure `os.path.join` is used for cross-platform compatibility (Windows/macOS/Linux).

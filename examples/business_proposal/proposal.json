@@ -1,0 +1,62 @@
+{
+  "cover": {
+    "title": "Digital Transformation Proposal",
+    "subtitle": "Prepared for Globex Inc.",
+    "company": "Acme Digital Services",
+    "year": "2026"
+  },
+  "sections": [
+    {
+      "type": "heading",
+      "content": "1. Executive Summary",
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "content": "Acme Digital Services proposes a comprehensive digital transformation strategy for Globex Inc. This strategy focuses on modernizing internal legacy systems, improving customer-facing applications, and leveraging AI-driven analytics."
+    },
+    {
+      "type": "callout",
+      "content": "Our recent transformation project for a similar client resulted in a 40% reduction in operational costs within the first year.",
+      "callout_type": "info"
+    },
+    {
+      "type": "heading",
+      "content": "2. Proposed Timeline",
+      "level": 1
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Month 1-2: System Audit and Architecture Design",
+        "Month 3-5: Cloud Migration and Infrastructure Setup",
+        "Month 6-8: Application Modernization and AI Integration",
+        "Month 9: Testing, Training, and Handover"
+      ]
+    },
+    {
+      "type": "heading",
+      "content": "3. Investment Summary",
+      "level": 1
+    },
+    {
+      "type": "table",
+      "data": [
+        ["Phase", "Description", "Estimated Cost"],
+        ["Phase 1", "Audit & Design", "$25,000"],
+        ["Phase 2", "Cloud Migration", "$85,000"],
+        ["Phase 3", "App Modernization", "$120,000"],
+        ["Phase 4", "Training", "$15,000"]
+      ]
+    },
+    {
+      "type": "spacer",
+      "height": 1.5
+    },
+    {
+      "type": "quote",
+      "content": "We don't just build software; we build the digital foundation for your future growth.",
+      "author": "Acme Leadership Team"
+    }
+  ]
+}

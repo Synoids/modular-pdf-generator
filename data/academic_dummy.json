@@ -1,0 +1,44 @@
+{
+  "document_title": "Panduan Penulisan Jurnal Ilmiah",
+  "document_subtitle": "Analisis Efektivitas Algoritma Machine Learning",
+  "intro": "Dokumen ini merupakan contoh dummy (placeholder) untuk mempresentasikan layout dokumen bergaya akademik. Makalah atau panduan ini menggunakan gaya font serif dengan margin yang ketat, spasi baris 1.5, dan indentasi paragraf, sesuai standar umum publikasi ilmiah atau tesis. Semua data di dalam dokumen ini adalah fiktif.",
+  "header_text": "Panduan Akademik 2026",
+  "footer_text": "Fakultas Ilmu Komputer, UTM",
+  "sections": [
+    {
+      "title": "BAB 1: PENDAHULUAN",
+      "subtitle": "Penggunaan model prediksi dalam klimatologi telah berkembang pesat sejak dekade terakhir. Secara spesifik, pendekatan menggunakan Machine Learning (ML) telah menggantikan sebagian besar metode simulasi fisik murni yang memakan sumber daya komputasi sangat besar.",
+      "subsections": [
+        {
+          "title": "1.1 Latar Belakang Masalah",
+          "content": "Tantangan utama dalam prediksi cuaca skala mikro adalah tingginya volatilitas variabel lokal seperti kelembapan dan topografi.<br/>Pada penelitian terdahulu, telah dibuktikan bahwa model regresi linier standar sering kali gagal menangkap pola non-linier ini. Oleh karena itu, pendekatan berbasis jaringan saraf tiruan sering diusulkan sebagai alternatif utama."
+        }
+      ]
+    },
+    {
+      "title": "BAB 2: METODOLOGI PENELITIAN",
+      "subtitle": "Penelitian ini menggunakan pendekatan kuantitatif dengan melakukan simulasi perbandingan antara algoritma Random Forest dan Gradient Boosting.",
+      "bullets": [
+        "Pengumpulan data primer dari 15 sensor IoT.",
+        "Pembersihan data (Data Cleansing) menggunakan Interquartile Range.",
+        "Pelatihan model menggunakan metrik MAE dan RMSE."
+      ],
+      "subsections": [
+        {
+          "title": "2.1 Arsitektur Model",
+          "content": "Model yang dibangun menggunakan kedalaman tree maksimal 15 level untuk mencegah terjadinya overfitting pada training set yang relatif kecil."
+        }
+      ]
+    },
+    {
+      "title": "BAB 3: KESIMPULAN",
+      "subtitle": "Berdasarkan hasil simulasi fiktif, algoritma Gradient Boosting menunjukkan performa 15% lebih superior dalam hal akurasi dibandingkan Random Forest, meskipun membutuhkan waktu komputasi 2.5 kali lipat lebih lama.",
+      "subsections": [
+        {
+          "title": "3.1 Rekomendasi",
+          "content": "Sebagai kesimpulan dari contoh laporan akademik ini, dapat dinyatakan bahwa struktur dokumen yang bersih dan rapi sangat esensial dalam karya ilmiah. Penggunaan sistem pembuat PDF modular ini memfasilitasi otomasi tanpa mengorbankan kualitas tipografi standar akademik."
+        }
+      ]
+    }
+  ]
+}
