@@ -1,0 +1,93 @@
+{
+  "document_title": "PANDUAN PENULISAN ARTIKEL",
+  "document_subtitle": "PENGEMBANGAN WEBSITE MARKETPLACE ‘HUTATUS COFFEE’",
+  "intro": "Dokumen ini disusun sebagai panduan (blueprint) bagi kelompok dalam menulis artikel mengenai proyek \"Hutatus Coffee\". Tujuannya agar arah tulisan tetap fokus pada technopreneurship, teknologi yang digunakan, serta batasan-batasan proyek. Dokumen ini <b>bukan</b> artikel final, melainkan arahan mengenai apa saja yang harus dibahas.",
+  "sections": [
+    {
+      "title": "1. Penjelasan Umum Judul",
+      "subtitle": "<b>Judul Artikel:</b> <i>“Pengembangan Website Marketplace ‘Hutatus Coffee’ sebagai Media Digitalisasi Bisnis Kopi Berbasis Next.js dan Supabase”</i>",
+      "bullets": [
+        "<b>Fokus Judul:</b> Menyoroti pembuatan platform jual-beli (marketplace) mandiri khusus untuk produk kopi, dibangun menggunakan teknologi modern (Next.js dan Supabase).",
+        "<b>Hubungan Bisnis & Teknologi:</b> Mengangkat isu transformasi digital bisnis kopi lokal untuk jangkauan pasar yang lebih luas, transaksi mudah, dan pencatatan rapi.",
+        "<b>Kesesuaian dengan Technopreneurship:</b> Sangat cocok karena menggabungkan <i>Technology</i> dan <i>Entrepreneurship</i> (solusi bisnis digital)."
+      ]
+    },
+    {
+      "title": "2. Tujuan Artikel",
+      "subtitle": "Artikel yang ditulis bertujuan untuk:",
+      "bullets": [
+        "Mendokumentasikan proses perancangan dan implementasi pembuatan platform.",
+        "Menjelaskan teknologi web modern sebagai solusi operasional UMKM.",
+        "Menunjukkan nilai tambah bisnis (<i>business value</i>) dari platform e-commerce mandiri."
+      ]
+    },
+    {
+      "title": "3. Gambaran Umum Project \"Hutatus Coffee\"",
+      "subtitle": "",
+      "bullets": [
+        "<b>Konsep Website:</b> Marketplace berbasis web yang mempertemukan penjual kopi dengan konsumen atau bisnis kedai kecil.",
+        "<b>Fitur Utama:</b> Katalog produk, keranjang belanja (<i>cart</i>), <i>checkout</i>, manajemen produk admin, dan autentikasi pengguna.",
+        "<b>Target Pengguna:</b> Konsumen langsung (B2C) dan pemilik bisnis kedai kopi (B2B).",
+        "<b>Konsep Bisnis:</b> Model <i>Direct-to-Consumer</i> (D2C) untuk memotong jalur distribusi."
+      ]
+    },
+    {
+      "title": "4. Struktur Artikel",
+      "subtitle": "Panduan isi untuk masing-masing bagian dalam artikel utama:",
+      "subsections": [
+        {
+          "title": "A. Pendahuluan",
+          "content": "<b>Tujuan:</b> Memberikan latar belakang urgensi project.<br/><b>Isi:</b> Tren konsumsi kopi, masalah bisnis kopi lokal, perkenalan solusi Hutatus Coffee."
+        },
+        {
+          "title": "B. Konsep Bisnis",
+          "content": "<b>Tujuan:</b> Menunjukkan sisi <i>entrepreneurship</i>.<br/><b>Isi:</b> Model bisnis, target pasar, USP."
+        },
+        {
+          "title": "C. Teknologi yang Digunakan",
+          "content": "<b>Tujuan:</b> Memaparkan <i>tech-stack</i> yang dipakai.<br/><b>Isi:</b> Penjelasan konseptual tentang Next.js dan Supabase."
+        },
+        {
+          "title": "D. Perancangan dan Implementasi Sistem",
+          "content": "<b>Tujuan:</b> Menggambarkan alur rancangan website.<br/><b>Isi:</b> Alur kerja pengguna dan interaksi fitur."
+        },
+        {
+          "title": "E. Manfaat dan Peluang Bisnis",
+          "content": "<b>Tujuan:</b> Menjawab elemen <i>Technopreneurship</i>.<br/><b>Isi:</b> Manfaat praktis dan peluang ekspansi."
+        },
+        {
+          "title": "F. Pengujian Sistem",
+          "content": "<b>Tujuan:</b> Membuktikan fungsionalitas platform.<br/><b>Isi:</b> Skenario pengujian utama (metode <i>Blackbox</i>)."
+        },
+        {
+          "title": "G. Kesimpulan",
+          "content": "<b>Isi:</b> Ringkasan kesuksesan pengembangan sebagai solusi bisnis."
+        },
+        {
+          "title": "H. Daftar Pustaka",
+          "content": "<b>Isi:</b> Referensi akademik, jurnal, atau artikel terkait."
+        }
+      ]
+    },
+    {
+      "title": "5. Fokus Technopreneurship",
+      "subtitle": "",
+      "bullets": [
+        "<b>Inovasi Teknologi:</b> Penggunaan Next.js dan Supabase membuat website <i>scalable</i>, cepat, dan hemat biaya.",
+        "<b>Nilai Bisnis:</b> Platform menjadi aset digital untuk mesin penjualan, <i>branding</i> profesional, dan pengumpulan data konsumen."
+      ]
+    },
+    {
+      "title": "6. Saran Isi Tambahan",
+      "subtitle": "Sangat disarankan untuk menyisipkan:",
+      "bullets": [
+        "<b>Screenshot Website:</b> Halaman Home, Katalog, dan Checkout.",
+        "<b>Diagram Sederhana:</b> Flowchart atau Use Case Diagram.",
+        "<b>Tabel Fitur Sistem & Pengujian:</b> Gunakan tabel 2 kolom.",
+        "<b>Referensi Jurnal Relevan:</b> Kutip 3-5 jurnal dari Google Scholar."
+      ]
+    }
+  ],
+  "header_text": "Panduan Artikel: Hutatus Coffee",
+  "footer_text": "Technopreneurship"
+}
