@@ -124,21 +124,17 @@ Kalau AI berhenti di tengah proses generate dokumen:
 
 ---
 
-# 📄 Sample Outputs
+# 🎨 Template Gallery
 
-Beberapa contoh PDF yang digenerate langsung dari workspace ini:
+<p align="center">
+  <img src="examples/business_proposal/preview.png" width="850" alt="Business Proposal Showcase"/>
+</p>
 
-* 📄 Corporate Tech Report
-* 📄 Academic Guide
-* 📄 JSON Data-Driven Demo
-* 📄 Markdown Parser Demo
-
-## Preview
-
-|                        Invoice                        |                        Meeting Notes                        |                        Business Proposal                        |
-| :---------------------------------------------------: | :---------------------------------------------------------: | :-------------------------------------------------------------: |
-| <img src="examples/invoice/preview.png" width="250"/> | <img src="examples/meeting_notes/preview.png" width="250"/> | <img src="examples/business_proposal/preview.png" width="250"/> |
-|                     Invoice Layout                    |                     Meeting Notes Layout                    |                     Business Proposal Layout                    |
+| Template | Preview | Description | Generated From |
+| :--- | :---: | :--- | :--- |
+| **Invoice** | <img src="examples/invoice/preview.png" width="350"/> | JSON-driven invoice rendering | `JSON Template` |
+| **Meeting Notes** | <img src="examples/meeting_notes/preview.png" width="350"/> | Markdown-based meeting notes | `Markdown Renderer` |
+| **Business Proposal** | <img src="examples/business_proposal/preview.png" width="350"/> | Corporate proposal layout | `JSON + Cover System` |
 
 ---
 
